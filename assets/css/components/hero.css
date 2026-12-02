@@ -1,213 +1,311 @@
-/* Distribución principal de la portada con foto y presentación. */
+/* Portada: presentación a la izquierda y esquema de circuito a la derecha. */
 .hero-section {
   position: relative;
-  isolation: isolate;
   min-height: 100vh;
-  display: flex;
-  flex-direction: row-reverse;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: 56px;
-  padding: 120px clamp(24px, 6vw, 96px) 60px;
-  box-sizing: border-box;
+  gap: clamp(32px, 5vw, 72px);
   max-width: 1200px;
   margin: 0 auto;
-}
-
-.hero-section::before {
-  position: absolute;
-  z-index: -1;
-  top: 76px;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  background-image:
-    linear-gradient(to right, var(--border-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
-  background-size: 48px 48px;
-  content: "";
-  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 74%);
-  opacity: 0.35;
-  pointer-events: none;
-  transform: translateX(-50%);
-}
-
-/* Mantiene la imagen de perfil en su tamaño y proporción. */
-.profile-container {
-  position: relative;
-  z-index: 1;
-  isolation: isolate;
-  flex-shrink: 0; /* Impide que la foto se deforme o encoja */
-}
-
-/* Recorte, bordes y brillo de la fotografía de perfil. */
-.profile-img {
-  width: 300px;
-  height: 300px;
-  border-radius: 20px;
-  object-fit: cover;
-  border: 2px solid var(--border-glow);
-  box-shadow: 0 0 25px rgba(0, 242, 254, 0.25); /* Resplandor neón suave */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Amplía ligeramente la foto al pasar el cursor. */
-.profile-img:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 35px rgba(0, 242, 254, 0.45);
+  padding: 120px clamp(24px, 6vw, 96px) 64px;
+  box-sizing: border-box;
 }
 
 /* Columna con estado, nombre, rol, descripción y enlaces. */
 .hero-content {
-  position: relative;
-  z-index: 1;
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  text-align: left;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
 }
 
-/* Etiqueta que muestra la disponibilidad profesional. */
+/* Disponibilidad: un LED encendido en lugar de un emoji. */
 .badge-status {
-  align-self: flex-start;
-  background: rgba(0, 242, 254, 0.08);
-  border: 1px solid rgba(0, 242, 254, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 14px 6px 12px;
+  border: 1px solid var(--border-glow);
+  border-radius: 999px;
+  background: rgba(0, 242, 254, 0.06);
   color: var(--accent-cyan);
-  padding: 6px 14px;
-  border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 500;
-  animation: status-pulse 3.8s ease-in-out infinite;
 }
 
-@keyframes status-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(0, 242, 254, 0);
-  }
-
-  50% {
-    box-shadow: 0 0 14px 1px rgba(0, 242, 254, 0.18);
-  }
+.status-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18), 0 0 10px #34d399;
+  animation: led-blink 2.8s ease-in-out infinite;
 }
 
-.hero-section.is-entering .hero-content > * {
-  opacity: 0;
-  animation: hero-rise-in 0.58s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+@keyframes led-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
-.hero-section.is-entering .profile-container {
-  animation: hero-photo-in 0.8s cubic-bezier(0.2, 0.75, 0.25, 1) 0.28s both;
-}
-
-.hero-section.is-entering .hero-content > :nth-child(1) {
-  animation-name: hero-rise-in, status-pulse;
-  animation-duration: 0.58s, 3.8s;
-  animation-delay: 0.06s, 0.7s;
-  animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1), ease-in-out;
-  animation-iteration-count: 1, infinite;
-  animation-fill-mode: both, none;
-}
-
-.hero-section.is-entering .hero-content > :nth-child(2) { animation-delay: 0.16s; }
-.hero-section.is-entering .hero-content > :nth-child(3) { animation-delay: 0.26s; }
-.hero-section.is-entering .hero-content > :nth-child(4) { animation-delay: 0.36s; }
-.hero-section.is-entering .hero-content > :nth-child(5) { animation-delay: 0.46s; }
-
-@keyframes hero-rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-photo-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Nombre principal y rol profesional de la portada. */
-.hero-content h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--text-primary);
+/* El nombre es el titular: grande, técnico y en dos líneas. */
+.hero-name {
   margin: 0;
-  line-height: 1.2;
+  color: var(--text-primary);
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  font-weight: 700;
+  line-height: 0.98;
+}
+
+.hero-name span {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero-content h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   margin: 0;
+  background: linear-gradient(120deg, var(--accent-cyan), var(--accent-blue) 55%, var(--accent-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 600;
 }
 
-/* Texto descriptivo y grupo de acciones de la portada. */
 .hero-description {
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--text-secondary);
-  line-height: 1.7;
+  max-width: 58ch;
   margin: 0;
-  text-align: justify;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.7;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 16px;
-  margin-top: 8px;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
 }
 
-/* Reordena y centra la portada en pantallas pequeñas. */
-@media (max-width: 868px) {
+/* ---------- Esquema de circuito ---------- */
+.schematic {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.schematic-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chip-pins path {
+  stroke: var(--trace);
+  stroke-width: 4;
+  stroke-linecap: square;
+  fill: none;
+}
+
+.trace {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace-ground {
+  stroke-dasharray: 0.02 0.03;
+}
+
+/* Pulso de señal: un tramo corto y brillante que recorre la pista. */
+.pulse {
+  fill: none;
+  stroke: var(--accent-cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.14 1.2;
+  stroke-dashoffset: 0.14;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px var(--accent-cyan));
+}
+
+.vias circle {
+  fill: var(--bg-dark);
+  stroke: var(--pad);
+  stroke-width: 2;
+}
+
+.components rect {
+  fill: var(--bg-panel);
+  stroke: var(--trace-strong);
+  stroke-width: 1.5;
+}
+
+.component-labels text {
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.refs text {
+  fill: var(--pad);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* El chip: la foto con cuerpo de circuito integrado y su muesca superior. */
+.chip {
+  position: absolute;
+  top: 20.8333%;
+  left: 12.5%;
+  width: 50%;
+  height: 50%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1.5px solid var(--trace-strong);
+  border-radius: 12px;
+  background: var(--bg-panel);
+  box-shadow: 0 0 0 6px rgba(0, 242, 254, 0.04), 0 0 40px rgba(0, 242, 254, 0.16);
+}
+
+.chip::before {
+  position: absolute;
+  z-index: 2;
+  top: -1.5px;
+  left: 50%;
+  width: 26px;
+  height: 13px;
+  border: 1.5px solid var(--trace-strong);
+  border-top: 0;
+  border-radius: 0 0 13px 13px;
+  background: var(--bg-dark);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.profile-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* ---------- Secuencia de encendido (una sola vez al cargar) ---------- */
+.hero-section.is-entering .hero-content > * {
+  animation: hero-rise-in 0.6s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hero-section.is-entering .hero-content > :nth-child(2) { animation-delay: 0.08s; }
+.hero-section.is-entering .hero-content > :nth-child(3) { animation-delay: 0.16s; }
+.hero-section.is-entering .hero-content > :nth-child(4) { animation-delay: 0.24s; }
+.hero-section.is-entering .hero-content > :nth-child(5) { animation-delay: 0.32s; }
+
+.hero-section.is-entering .chip {
+  animation: chip-power 0.9s ease-out 0.2s both;
+}
+
+.hero-section.is-entering .trace {
+  stroke-dasharray: 1;
+  animation: trace-draw 0.9s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.hero-section.is-entering .trace:nth-child(1) { animation-delay: 0.55s; }
+.hero-section.is-entering .trace:nth-child(2) { animation-delay: 0.65s; }
+.hero-section.is-entering .trace:nth-child(3) { animation-delay: 0.75s; }
+.hero-section.is-entering .trace:nth-child(4) { animation-delay: 0.85s; }
+.hero-section.is-entering .trace:nth-child(5) { animation-delay: 0.95s; }
+.hero-section.is-entering .trace-ground { animation-delay: 1.05s; }
+
+.hero-section.is-entering .vias,
+.hero-section.is-entering .components,
+.hero-section.is-entering .component-labels {
+  animation: fade-in 0.5s ease-out 1.35s both;
+}
+
+/* Tras encenderse, la señal recorre cada pista de forma escalonada. */
+.pulse {
+  animation: pulse-run 3.2s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+
+.pulse:nth-child(1) { animation-delay: 1.8s; }
+.pulse:nth-child(2) { animation-delay: 2.4s; }
+.pulse:nth-child(3) { animation-delay: 3s; }
+.pulse:nth-child(4) { animation-delay: 3.6s; }
+.pulse:nth-child(5) { animation-delay: 4.2s; }
+
+@keyframes hero-rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes chip-power {
+  0% { opacity: 0; box-shadow: none; }
+  40% { opacity: 1; box-shadow: 0 0 0 6px rgba(0, 242, 254, 0.1), 0 0 60px rgba(0, 242, 254, 0.4); }
+  100% { opacity: 1; }
+}
+
+@keyframes trace-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse-run {
+  0% { stroke-dashoffset: 0.14; opacity: 1; }
+  55% { stroke-dashoffset: -1; opacity: 1; }
+  56%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+/* ---------- Pantallas medianas y móviles ---------- */
+@media (max-width: 900px) {
   .hero-section {
-    flex-direction: column;
-    padding-top: 140px;
-    text-align: center;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 130px;
+    gap: 40px;
   }
 
-  .badge-status {
-    align-self: center;
+  .schematic {
+    width: min(100%, 380px);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding-top: 176px;
   }
 
-  .profile-img {
-    width: 180px;
-    height: 180px;
+  .hero-name span {
+    white-space: normal;
   }
 
-  .hero-content {
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-  }
-
-  .hero-buttons {
-    justify-content: center;
+  .hero-buttons .btn {
+    flex: 1 1 auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-section.is-entering .profile-container,
-  .hero-section.is-entering .hero-content > *,
-  .badge-status {
-    animation: none;
-    opacity: 1;
-    transform: none;
+  .hero-section.is-entering *,
+  .status-led,
+  .pulse {
+    animation: none !important;
+  }
+
+  .pulse {
+    display: none;
   }
 }

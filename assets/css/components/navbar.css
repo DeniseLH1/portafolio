@@ -21,11 +21,11 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
   color: var(--accent-cyan);
   text-decoration: none;
-  letter-spacing: 0.5px;
   white-space: nowrap;
 }
 
@@ -78,6 +78,9 @@
 
 .nav-links a[aria-current="page"] {
   color: var(--accent-cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 
 /* Grupo de botones para elegir el idioma del contenido. */

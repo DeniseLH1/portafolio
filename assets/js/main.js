@@ -13,6 +13,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileProjectStackQuery = window.matchMedia("(max-width: 600px)");
   const logoText = document.querySelector("[data-typewriter]");
   const heroSection = document.querySelector(".hero-section");
+  const projectCurrent = document.querySelector("[data-project-current]");
+  const projectTotal = document.querySelector("[data-project-total]");
+  const projectDotsContainer = document.querySelector("[data-project-dots]");
+
+  // Centra un proyecto dentro de la pista horizontal.
+  function scrollToProject(card) {
+    if (!projectTrack || !card) return;
+    const targetLeft = card.offsetLeft - (projectTrack.clientWidth - card.offsetWidth) / 2;
+    projectTrack.scrollTo({
+      left: targetLeft,
+      behavior: reducedMotionQuery.matches ? "auto" : "smooth"
+    });
+  }
+
+  // Crea un punto por proyecto para saltar directamente a él.
+  const projectDots = projectCards.map((card, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `${index + 1} / ${projectCards.length}`);
+    dot.addEventListener("click", () => scrollToProject(card));
+    projectDotsContainer?.append(dot);
+    return dot;
+  });
+  if (projectTotal) projectTotal.textContent = String(projectCards.length);
   let currentLanguage = "es";
   let currentTheme = "dark";
 
@@ -77,6 +101,11 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (!video.paused) {
         video.pause();
       }
+    });
+
+    if (projectCurrent) projectCurrent.textContent = String(activeIndex + 1);
+    projectDots.forEach((dot, index) => {
+      dot.setAttribute("aria-current", String(index === activeIndex));
     });
 
     projectScrollButtons.forEach(button => {
@@ -203,14 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
   projectScrollButtons.forEach(button => {
     button.addEventListener("click", () => {
       const activeIndex = projectCards.findIndex(card => card.classList.contains("is-active"));
-      const nextCard = projectCards[activeIndex + Number(button.dataset.projectScroll)];
-      if (!projectTrack || !nextCard) return;
-
-      const targetLeft = nextCard.offsetLeft - (projectTrack.clientWidth - nextCard.offsetWidth) / 2;
-      projectTrack.scrollTo({
-        left: targetLeft,
-        behavior: reducedMotionQuery.matches ? "auto" : "smooth"
-      });
+      scrollToProject(projectCards[activeIndex + Number(button.dataset.projectScroll)]);
     });
   });
 

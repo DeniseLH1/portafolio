@@ -6,27 +6,26 @@
   <title>Jennifer López | Técnica en Desarrollo de Software</title>
   <link rel="icon" type="image/svg+xml" href="./assets/img/jl-mark.svg">
 
-  <!-- Fuentes e iconos externos usados en títulos, texto y tecnologías. -->
+  <!-- Fuentes: Chakra Petch (títulos técnicos), Inter (texto) y JetBrains Mono (referencias de circuito). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
   <!-- Variables de tema primero; después, estilos globales y componentes. -->
-  <link rel="stylesheet" href="./assets/css/variables.css">
-  <link rel="stylesheet" href="./assets/css/global.css">
-  <link rel="stylesheet" href="./assets/css/components/navbar.css">
-  <link rel="stylesheet" href="./assets/css/components/hero.css">
-  <link rel="stylesheet" href="./assets/css/components/buttons.css">
-  <link rel="stylesheet" href="./assets/css/components/cards.css?v=about-balance-3">
-  <link rel="stylesheet" href="./assets/css/components/projects.css?v=spotlight-5">
-  <link rel="stylesheet" href="./assets/css/components/contact.css">
+  <link rel="stylesheet" href="./assets/css/variables.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/global.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/components/navbar.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/components/hero.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/components/buttons.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/components/cards.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/components/projects.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/components/contact.css?v=circuito-1">
 </head>
 <body>
 
   <!-- Navegación fija: enlaces de sección, idioma, tema y currículum. -->
   <nav class="navbar">
-    <!-- La marca también sirve como enlace para volver al inicio. -->
     <div class="logo">
       <a href="#hero" aria-label="Jennifer López">
         <img class="logo-mark" src="./assets/img/jl-mark.svg" alt="" width="36" height="36">
@@ -38,14 +37,12 @@
       <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
       <li><a href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
       <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
-      <!-- Estos botones cambian los textos marcados con data-i18n. -->
       <li>
         <div class="language-toggle" role="group" aria-label="Idioma / Language">
           <button type="button" data-set-language="es" aria-pressed="true">ES</button>
           <button type="button" data-set-language="en" aria-pressed="false">EN</button>
         </div>
       </li>
-      <!-- Alterna el tema; los iconos son decorativos y el botón aporta el nombre accesible. -->
       <li>
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a modo claro" aria-pressed="false" title="Cambiar a modo claro">
           <span class="theme-toggle-indicator" aria-hidden="true"></span>
@@ -62,31 +59,88 @@
     </ul>
   </nav>
 
-<!-- Portada visible al entrar: presenta el perfil y los enlaces principales. -->
+  <!-- Portada: la foto funciona como el chip central de un circuito conectado a su stack. -->
   <header id="hero" class="hero-section page-view" data-page-view>
-    <!-- Contenedor de la foto de perfil -->
-    <div class="profile-container">
-      <img src="./assets/img/profile.png.jpeg" alt="Jennifer Denise López Hernandez" data-i18n-alt="hero.profileAlt" class="profile-img">
-    </div>
-
-    <!-- Contenedor del texto -->
     <div class="hero-content">
-      <span class="badge-status" data-i18n="hero.status">🟢 Disponible para proyectos y vacantes</span>
-      <h1>Jennifer Denise López Hernandez</h1>
-      <h2 data-i18n="hero.role">Técnico en desarrollo de software </h2>
+      <p class="badge-status"><span class="status-led" aria-hidden="true"></span><span data-i18n="hero.status">Disponible para proyectos y vacantes</span></p>
+      <h1 class="hero-name"><span>Jennifer Denise</span> <span>López Hernandez</span></h1>
+      <h2 data-i18n="hero.role">Técnica en desarrollo de software</h2>
       <p class="hero-description" data-i18n="hero.description">
         Desarrolladora de software orientada a la creación de aplicaciones web escalables, integración de servicios backend, bases de datos y automatizaciones de flujos de trabajo. Apasionada por resolver problemas complejos mediante código limpio, arquitectura eficiente e interfaces intuitivas.
       </p>
       <div class="hero-buttons">
         <a href="#proyectos" class="btn btn-primary" data-i18n="hero.projectsButton">Ver Proyectos</a>
-        <a href="https://github.com/DeniseLH1" target="_blank" class="btn btn-secondary">GitHub</a>
-        <a href="https://www.linkedin.com/in/denise-lopez-201914352" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://github.com/DeniseLH1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+        <a href="https://www.linkedin.com/in/denise-lopez-201914352" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Esquema decorativo: las pistas salen del chip (foto) hacia cada tecnología. -->
+    <div class="schematic">
+      <svg class="schematic-svg" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+        <!-- Pines del chip -->
+        <g class="chip-pins">
+          <path d="M60 140h-14M60 180h-14M60 220h-14M60 260h-14M60 300h-14"></path>
+          <path d="M140 100V86M180 100V86M220 100V86M140 340v14M180 340v14M220 340v14"></path>
+        </g>
+        <!-- Pistas hacia cada componente -->
+        <g class="traces">
+          <path class="trace" pathLength="1" d="M300 140H320V60H368"></path>
+          <path class="trace" pathLength="1" d="M300 180H340V150H368"></path>
+          <path class="trace" pathLength="1" d="M300 220H350V240H368"></path>
+          <path class="trace" pathLength="1" d="M300 260H340V330H368"></path>
+          <path class="trace" pathLength="1" d="M300 300H325V420H368"></path>
+          <path class="trace trace-ground" pathLength="1" d="M180 354V420H40"></path>
+        </g>
+        <!-- Pulsos de señal que recorren las pistas -->
+        <g class="pulses">
+          <path class="pulse" pathLength="1" d="M300 140H320V60H368"></path>
+          <path class="pulse" pathLength="1" d="M300 180H340V150H368"></path>
+          <path class="pulse" pathLength="1" d="M300 220H350V240H368"></path>
+          <path class="pulse" pathLength="1" d="M300 260H340V330H368"></path>
+          <path class="pulse" pathLength="1" d="M300 300H325V420H368"></path>
+        </g>
+        <!-- Vías y pads -->
+        <g class="vias">
+          <circle cx="320" cy="60" r="3.5"></circle>
+          <circle cx="340" cy="150" r="3.5"></circle>
+          <circle cx="350" cy="240" r="3.5"></circle>
+          <circle cx="340" cy="330" r="3.5"></circle>
+          <circle cx="325" cy="420" r="3.5"></circle>
+          <circle cx="40" cy="420" r="5"></circle>
+        </g>
+        <!-- Componentes conectados -->
+        <g class="components">
+          <rect x="368" y="43" width="104" height="34" rx="6"></rect>
+          <rect x="368" y="133" width="104" height="34" rx="6"></rect>
+          <rect x="368" y="223" width="104" height="34" rx="6"></rect>
+          <rect x="368" y="313" width="104" height="34" rx="6"></rect>
+          <rect x="368" y="403" width="104" height="34" rx="6"></rect>
+        </g>
+        <g class="component-labels">
+          <text x="420" y="65">JavaScript</text>
+          <text x="420" y="155">Node.js</text>
+          <text x="420" y="245">MongoDB</text>
+          <text x="420" y="335">n8n</text>
+          <text x="420" y="425">Arduino</text>
+        </g>
+        <g class="refs">
+          <text x="60" y="80">U1</text>
+          <text x="48" y="440">GND</text>
+        </g>
+      </svg>
+      <div class="chip">
+        <img src="./assets/img/profile.png.jpeg" alt="Jennifer Denise López Hernandez" data-i18n-alt="hero.profileAlt" class="profile-img">
       </div>
     </div>
   </header>
 
-  <!-- Presentación personal con fotograma y una composición editorial sencilla. -->
+  <!-- Presentación personal con fotograma animado. -->
   <section id="sobre-mi" class="section-container page-view" data-page-view hidden>
+    <div class="section-head">
+      <h3 class="section-title" data-i18n="about.title">Sobre Mí</h3>
+      <span class="section-trace" aria-hidden="true"></span>
+    </div>
     <div class="about-layout">
       <figure class="about-visual">
         <div class="about-photo-placeholder">
@@ -107,19 +161,22 @@
     </div>
   </section>
 
-  <!-- Galería horizontal con un proyecto enfocado y navegación lateral. -->
+  <!-- Carrusel de proyectos con contador y puntos de navegación. -->
   <section id="proyectos" class="section-container page-view" data-page-view hidden>
-    <div class="projects-heading">
+    <div class="section-head">
       <h3 class="section-title" data-i18n="projects.title">Proyectos Destacados</h3>
+      <span class="section-trace" aria-hidden="true"></span>
     </div>
     <div class="projects-carousel">
       <button type="button" class="projects-arrow" data-project-scroll="-1" aria-label="Ver proyectos anteriores" data-i18n-aria-label="projects.previous" aria-controls="projects-track" disabled>&#8592;</button>
       <div class="projects-grid" id="projects-track" data-projects-track role="region" aria-label="Carrusel de proyectos" data-i18n-aria-label="projects.carouselLabel" tabindex="0">
 
-        <!-- Proyecto 1: plataforma de venta y gestión de entradas. -->
-        <article class="card project-card is-active" data-project-slide>
-          <div class="project-img-placeholder">
-            <video class="project-preview-video" src="./assets/videos/Tickyiyo.mp4" aria-label="Vista previa en video de Tickyiyo" data-i18n-aria-label="projects.tickyiyoVideoAlt" muted loop playsinline preload="metadata"></video>
+        <article class="project-card is-active" data-project-slide>
+          <div class="project-media">
+            <p class="project-path">github.com/DeniseLH1/conciertos_tickyiyo</p>
+            <div class="project-img-placeholder">
+              <video class="project-preview-video" src="./assets/videos/Tickyiyo.mp4" aria-label="Vista previa en video de Tickyiyo" data-i18n-aria-label="projects.tickyiyoVideoAlt" muted loop playsinline preload="metadata"></video>
+            </div>
           </div>
           <div class="project-info">
             <h4 data-i18n="projects.tickyiyoTitle">Tickyiyo – Plataforma de Ticketing para Eventos</h4>
@@ -138,10 +195,12 @@
           </div>
         </article>
 
-        <!-- Proyecto 2: flujos de automatización e integración con Telegram. -->
-        <article class="card project-card" data-project-slide>
-          <div class="project-img-placeholder">
-            <img src="./assets/img/projects/n8n.png" alt="Vista previa n8n" data-i18n-alt="projects.n8nAlt" onerror="this.style.display='none'">
+        <article class="project-card" data-project-slide>
+          <div class="project-media">
+            <p class="project-path">github.com/DeniseLH1/justificacion_inasistencia</p>
+            <div class="project-img-placeholder">
+              <img src="./assets/img/projects/n8n.png" alt="Vista previa n8n" data-i18n-alt="projects.n8nAlt" onerror="this.style.display='none'">
+            </div>
           </div>
           <div class="project-info">
             <h4 data-i18n="projects.n8nTitle">Flujos de Automatización con n8n y Telegram</h4>
@@ -160,10 +219,12 @@
           </div>
         </article>
 
-        <!-- Proyecto 3: interfaz web para explorar y reproducir música. -->
-        <article class="card project-card" data-project-slide>
-          <div class="project-img-placeholder">
-            <video class="project-preview-video" src="./assets/videos/music-stream.mp4" aria-label="Vista previa en video de MusicStream" data-i18n-aria-label="projects.musicVideoAlt" muted loop playsinline preload="metadata"></video>
+        <article class="project-card" data-project-slide>
+          <div class="project-media">
+            <p class="project-path">github.com/DeniseLH1/music_stream_app_Jennifer_Lopez</p>
+            <div class="project-img-placeholder">
+              <video class="project-preview-video" src="./assets/videos/music-stream.mp4" aria-label="Vista previa en video de MusicStream" data-i18n-aria-label="projects.musicVideoAlt" muted loop playsinline preload="metadata"></video>
+            </div>
           </div>
           <div class="project-info">
             <h4 data-i18n="projects.musicTitle">MusicStream – Plataforma Web de Streaming Musical</h4>
@@ -185,14 +246,21 @@
       </div>
       <button type="button" class="projects-arrow" data-project-scroll="1" aria-label="Ver proyectos siguientes" data-i18n-aria-label="projects.next" aria-controls="projects-track">&#8594;</button>
     </div>
+    <!-- Posición actual dentro del carrusel; los puntos permiten saltar a un proyecto. -->
+    <div class="projects-status">
+      <p class="projects-counter" aria-live="polite"><span data-project-current>1</span> / <span data-project-total>3</span></p>
+      <div class="projects-dots" data-project-dots></div>
+    </div>
   </section>
 
-  <!-- Vista de habilidades técnicas y personales, agrupadas por categoría. -->
+  <!-- Habilidades técnicas como una sola placa, más habilidades personales. -->
   <section id="habilidades" class="section-container page-view" data-page-view hidden>
-    <h3 class="section-title" data-i18n="skills.technicalTitle">Habilidades Técnicas</h3>
-    <div class="skills-grid">
-      <!-- Tecnologías para construir interfaces web. -->
-      <div class="card skill-card">
+    <div class="section-head">
+      <h3 class="section-title" data-i18n="skills.technicalTitle">Habilidades Técnicas</h3>
+      <span class="section-trace" aria-hidden="true"></span>
+    </div>
+    <div class="skills-board">
+      <div class="board-row">
         <h4 data-i18n="skills.frontend">Frontend</h4>
         <div class="skill-items" aria-label="Lenguajes y tecnologías frontend" data-i18n-aria-label="skills.frontendLabel">
           <span class="skill-item"><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</span>
@@ -201,8 +269,7 @@
           <span class="skill-item"><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS</span>
         </div>
       </div>
-      <!-- Lenguajes y frameworks para el desarrollo backend. -->
-      <div class="card skill-card">
+      <div class="board-row">
         <h4 data-i18n="skills.backend">Backend</h4>
         <div class="skill-items" aria-label="Tecnologías backend" data-i18n-aria-label="skills.backendLabel">
           <span class="skill-item"><i class="devicon-nodejs-plain colored" aria-hidden="true"></i>Node.js</span>
@@ -210,8 +277,7 @@
           <span class="skill-item"><i class="devicon-express-original" aria-hidden="true"></i>Express.js</span>
         </div>
       </div>
-      <!-- Sistemas de bases de datos y almacenamiento. -->
-      <div class="card skill-card">
+      <div class="board-row">
         <h4 data-i18n="skills.database">Bases de Datos</h4>
         <div class="skill-items" aria-label="Bases de datos" data-i18n-aria-label="skills.databaseLabel">
           <span class="skill-item"><i class="devicon-mongodb-plain colored" aria-hidden="true"></i>MongoDB</span>
@@ -220,8 +286,7 @@
           <span class="skill-item"><i class="devicon-firebase-plain colored" aria-hidden="true"></i>Firebase</span>
         </div>
       </div>
-      <!-- Herramientas de desarrollo, control de versiones y automatización. -->
-      <div class="card skill-card">
+      <div class="board-row">
         <h4 data-i18n="skills.tools">Herramientas & Automatización</h4>
         <div class="skill-items" aria-label="Herramientas y automatización" data-i18n-aria-label="skills.toolsLabel">
           <span class="skill-item"><i class="devicon-git-plain colored" aria-hidden="true"></i>Git</span>
@@ -231,64 +296,57 @@
           <span class="skill-item"><i class="devicon-postman-plain colored" aria-hidden="true"></i>Postman</span>
           <span class="skill-item"><i class="devicon-insomnia-plain colored" aria-hidden="true"></i>Insomnia</span>
           <span class="skill-item"><i class="devicon-vscode-plain colored" aria-hidden="true"></i>VS Code</span>
-          <span class="skill-item"><i class="devicon-n8n-plain colored" aria-hidden="true"></i>n8n</span>
         </div>
       </div>
-      <!-- Experiencia complementaria en soporte técnico y robótica. -->
-      <div class="card skill-card">
+      <div class="board-row">
         <h4 data-i18n="skills.maintenance">Mantenimiento y Robótica</h4>
         <div class="skill-items" aria-label="Mantenimiento de dispositivos y robótica" data-i18n-aria-label="skills.maintenanceLabel">
           <span class="skill-item"><i class="devicon-windows8-plain colored" aria-hidden="true"></i><i class="devicon-android-plain colored" aria-hidden="true"></i><span data-i18n="skills.deviceMaintenance">Mantenimiento de computadoras y móviles</span></span>
           <span class="skill-item"><i class="devicon-arduino-plain colored" aria-hidden="true"></i>Arduino Uno</span>
         </div>
       </div>
-      <!-- Cualidades interpersonales y de trabajo. -->
-      <h3 class="section-title" data-i18n="skills.softTitle">Habilidades Blandas</h3>
-      <div class="card skill-card">
-        <h4 data-i18n="skills.softTitle">Habilidades Blandas</h4>
-        <div class="skill-items" aria-label="Habilidades blandas" data-i18n-aria-label="skills.softLabel">
-          <span class="skill-item" data-i18n="skills.responsibility">Responsabilidad</span>
-          <span class="skill-item" data-i18n="skills.resilience">Resiliencia</span>
-          <span class="skill-item" data-i18n="skills.perseverance">Perseverancia</span>
-          <span class="skill-item" data-i18n="skills.problemSolving">Análisis crítico y resolución de problemas</span>
-          <span class="skill-item" data-i18n="skills.empathy">Empatía</span>
-          <span class="skill-item" data-i18n="skills.activeListening">Escucha activa</span>
-          <span class="skill-item" data-i18n="skills.adaptability">Adaptabilidad</span>
-        </div>
-      </div>
+    </div>
+
+    <div class="soft-skills">
+      <h3 class="soft-title" data-i18n="skills.softTitle">Habilidades Blandas</h3>
+      <ul class="soft-list" aria-label="Habilidades blandas" data-i18n-aria-label="skills.softLabel">
+        <li data-i18n="skills.responsibility">Responsabilidad</li>
+        <li data-i18n="skills.resilience">Resiliencia</li>
+        <li data-i18n="skills.perseverance">Perseverancia</li>
+        <li data-i18n="skills.problemSolving">Análisis crítico y resolución de problemas</li>
+        <li data-i18n="skills.empathy">Empatía</li>
+        <li data-i18n="skills.activeListening">Escucha activa</li>
+        <li data-i18n="skills.adaptability">Adaptabilidad</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Contacto: copiar el correo o abrir perfiles profesionales. -->
+  <!-- Contacto: el correo es la acción principal y se copia con un clic. -->
   <footer id="contacto" class="footer-container page-view" data-page-view hidden>
-    <div class="card glass-card text-center">
+    <div class="contact-panel">
       <h3 data-i18n="contact.title">Contáctame</h3>
-      <p data-i18n="contact.description">
+      <p class="contact-description" data-i18n="contact.description">
         Estoy disponible para incorporarme a equipos de desarrollo web y proyectos de tecnología. ¡Hablemos!
       </p>
+      <button type="button" class="contact-email" data-copy-email="jennifer.lopez.devgt@gmail.com">
+        <span class="contact-email-address">jennifer.lopez.devgt@gmail.com</span>
+        <span class="contact-copy-label" data-i18n="contact.email">Copiar correo</span>
+      </button>
+      <span class="contact-copy-status" role="status" aria-live="polite"></span>
       <div class="contact-links">
-        <!-- El botón copia el correo; el estado oculto anuncia el resultado a lectores de pantalla. -->
-        <button type="button" class="btn btn-secondary" data-copy-email="jennifer.lopez.devgt@gmail.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <path d="m3 7 9 6 9-6"></path>
-          </svg>
-          <span class="contact-copy-label" data-i18n="contact.email">Correo</span>
-        </button>
-        <span class="contact-copy-status" role="status" aria-live="polite"></span>
         <a href="https://github.com/DeniseLH1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
           <i class="devicon-github-original" aria-hidden="true"></i>GitHub
         </a>
         <a href="https://www.linkedin.com/in/denise-lopez-201914352" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
           <i class="devicon-linkedin-plain" aria-hidden="true"></i>LinkedIn
         </a>
+        <a href="./assets/docs/CV-Jennifer-López.pdf" target="_blank" class="btn btn-secondary" data-i18n="nav.cv">Visualizar CV</a>
       </div>
       <p class="copyright" data-i18n="contact.copyright">© 2026 Jennifer Denise López Hernandez.</p>
     </div>
   </footer>
 
-  <!-- Carga primero los textos y después la lógica que los aplica a la página. -->
-  <script src="./assets/js/translations.js?v=spotlight-3"></script>
-  <script src="./assets/js/main.js?v=mobile-scroll-1"></script>
+  <script src="./assets/js/translations.js?v=circuito-1"></script>
+  <script src="./assets/js/main.js?v=circuito-1"></script>
 </body>
 </html>

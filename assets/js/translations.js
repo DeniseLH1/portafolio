@@ -9,8 +9,8 @@ window.portfolioTranslations = {
     "nav.cv": "Visualizar CV",
     // Descripción accesible de la imagen, disponibilidad y contenido de portada.
     "hero.profileAlt": "Jennifer Denise López Hernandez",
-    "hero.status": "🟢 Disponible para proyectos y vacantes",
-    "hero.role": "Técnico en desarrollo de software",
+    "hero.status": "Disponible para proyectos y vacantes",
+    "hero.role": "Técnica en desarrollo de software",
     "hero.description": "Desarrolladora de software orientada a la creación de aplicaciones web escalables, integración de servicios backend, bases de datos y automatizaciones de flujos de trabajo. Apasionada por resolver problemas complejos mediante código limpio, arquitectura eficiente e interfaces intuitivas.",
     "hero.projectsButton": "Ver Proyectos",
     // Encabezado y párrafos de la sección biográfica.
@@ -63,7 +63,7 @@ window.portfolioTranslations = {
     // Mensajes de contacto, copia del correo y aviso de copyright.
     "contact.title": "Contáctame",
     "contact.description": "Estoy disponible para incorporarme a equipos de desarrollo web y proyectos de tecnología. ¡Hablemos!",
-    "contact.email": "Correo",
+    "contact.email": "Copiar correo",
     "contact.copied": "¡Copiado!",
     "contact.copyFailed": "No se pudo copiar",
     "contact.copiedStatus": "Correo copiado al portapapeles.",
@@ -80,7 +80,7 @@ window.portfolioTranslations = {
     "nav.cv": "View Resume",
     // Accessible profile description, availability, and introduction text.
     "hero.profileAlt": "Jennifer Denise López Hernandez",
-    "hero.status": "🟢 Available for projects and opportunities",
+    "hero.status": "Available for projects and opportunities",
     "hero.role": "Software Development Technician",
     "hero.description": "Software developer focused on creating scalable web applications, integrating backend services and databases, and automating workflows. Passionate about solving complex problems with clean code, efficient architecture, and intuitive interfaces.",
     "hero.projectsButton": "View Projects",
@@ -134,7 +134,7 @@ window.portfolioTranslations = {
     // Contact messages, email-copy feedback, and copyright notice.
     "contact.title": "Get in touch",
     "contact.description": "I’m available to join web development teams and technology projects. Let’s talk!",
-    "contact.email": "Email",
+    "contact.email": "Copy email",
     "contact.copied": "Copied!",
     "contact.copyFailed": "Could not copy",
     "contact.copiedStatus": "Email copied to clipboard.",
