@@ -1,0 +1,225 @@
+/*
+  Modo claro: "plano técnico impreso".
+  En lugar de invertir el tema oscuro, la página se vuelve papel de ingeniería:
+  cuadrícula de plano, tinta azul marino, pads de cobre y sombras sólidas
+  desplazadas (como un sello) en vez de resplandores neón.
+*/
+:root[data-theme="light"] {
+  --ink: #0f1b3d;
+  --stamp: #c7d2fe;
+
+  --bg-dark: #eef2f7;
+  --bg-panel: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --navbar-bg: rgba(238, 242, 247, 0.94);
+
+  --accent-cyan: #0e7490;
+  --accent-blue: #1d4ed8;
+  --accent-purple: #6d28d9;
+  --accent-violet: #6d28d9;
+  --text-on-accent: #ffffff;
+
+  --pad: #b45309;
+  --trace: rgba(29, 78, 216, 0.32);
+  --trace-strong: #1d4ed8;
+
+  --border-color: rgba(15, 27, 61, 0.14);
+  --border-glow: var(--ink);
+
+  --text-primary: var(--ink);
+  --text-secondary: #4a5578;
+
+  color-scheme: light;
+}
+
+/* Papel con cuadrícula de plano: líneas finas cada 24px y guías cada 120px. */
+:root[data-theme="light"] body {
+  background-image:
+    linear-gradient(rgba(29, 78, 216, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 216, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(29, 78, 216, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 216, 0.045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+:root[data-theme="light"] ::selection {
+  background: var(--stamp);
+  color: var(--ink);
+}
+
+/* Navegación: línea de tinta en lugar de desenfoque. */
+:root[data-theme="light"] .navbar {
+  border-bottom: 1.5px solid var(--ink);
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .btn-cv {
+  border: 1.5px solid var(--ink);
+  color: var(--ink) !important;
+  box-shadow: 3px 3px 0 var(--stamp);
+}
+
+:root[data-theme="light"] .btn-cv:hover {
+  background: var(--stamp);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+:root[data-theme="light"] .language-toggle,
+:root[data-theme="light"] .theme-toggle {
+  border: 1.5px solid var(--ink);
+  background: #fff;
+}
+
+:root[data-theme="light"] .language-toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+:root[data-theme="light"] .theme-toggle-indicator {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+/* Paneles: borde de tinta y sombra sólida desplazada. */
+:root[data-theme="light"] .chip,
+:root[data-theme="light"] .about-photo-placeholder,
+:root[data-theme="light"] .project-card.is-active,
+:root[data-theme="light"] .skills-board,
+:root[data-theme="light"] .contact-email {
+  border: 1.5px solid var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 6px 6px 0 var(--stamp);
+}
+
+:root[data-theme="light"] .project-card {
+  border: 1.5px solid var(--border-color);
+}
+
+:root[data-theme="light"] .project-media {
+  border: 1.5px solid var(--ink);
+}
+
+:root[data-theme="light"] .project-path {
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: #dbe4ff;
+}
+
+:root[data-theme="light"] .project-img-placeholder {
+  background: #e4e9f2;
+}
+
+:root[data-theme="light"] .chip::before {
+  border-color: var(--ink);
+}
+
+/* Botones: tinta sólida, sin brillo. */
+:root[data-theme="light"] .btn-primary {
+  border: 1.5px solid var(--ink);
+  background: var(--accent-blue);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+:root[data-theme="light"] .btn-primary:hover {
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+:root[data-theme="light"] .btn-secondary {
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+
+:root[data-theme="light"] .btn-secondary:hover {
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--stamp);
+  transform: translate(-2px, -2px);
+}
+
+:root[data-theme="light"] .btn:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+:root[data-theme="light"] .projects-arrow {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+/* Portada: rol en tinta azul, estado como etiqueta impresa. */
+:root[data-theme="light"] .hero-content h2 {
+  background: none;
+  -webkit-text-fill-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+:root[data-theme="light"] .badge-status {
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+
+:root[data-theme="light"] .status-led {
+  background: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+}
+
+/* Esquema: tinta sin resplandor. */
+:root[data-theme="light"] .pulse {
+  stroke: var(--accent-blue);
+  filter: none;
+}
+
+:root[data-theme="light"] .components rect {
+  stroke: var(--ink);
+}
+
+:root[data-theme="light"] .vias circle {
+  fill: #fff;
+}
+
+/* Etiquetas de tecnologías y habilidades. */
+:root[data-theme="light"] .skill-item,
+:root[data-theme="light"] .tech-tags span {
+  border-color: rgba(15, 27, 61, 0.22);
+  background: #fff;
+}
+
+:root[data-theme="light"] .tech-tags span {
+  color: var(--accent-blue);
+}
+
+:root[data-theme="light"] .board-row h4 {
+  color: var(--accent-blue);
+}
+
+:root[data-theme="light"] .board-row + .board-row {
+  border-top: 1.5px dashed rgba(15, 27, 61, 0.18);
+}
+
+:root[data-theme="light"] .projects-dots button[aria-current="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+:root[data-theme="light"] .contact-copy-label {
+  color: var(--accent-blue);
+}
+
+/* Logo en modo claro: chip de tinta sobre papel, sin resplandor. */
+:root[data-theme="light"] .logo-mark {
+  --lm-edge: var(--ink);
+}
+
+:root[data-theme="light"] .lm-pins {
+  stroke: var(--ink);
+}
+
+:root[data-theme="light"] .lm-pulse {
+  stroke: var(--pad);
+  filter: none;
+}

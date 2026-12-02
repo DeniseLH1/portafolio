@@ -1,16 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="edge" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#27DCEB"/>
-      <stop offset="1" stop-color="#4F8DFF"/>
-    </linearGradient>
-  </defs>
-  <rect x="3" y="3" width="58" height="58" rx="16" fill="#08131F" stroke="url(#edge)" stroke-width="2"/>
-  <path d="m17 24-7 8 7 8" stroke="#27DCEB" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-  <path d="m47 24 7 8-7 8" stroke="#4F8DFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-  <path d="M29 24v12c0 4-3 7-7 7-2 0-4-1-5-2" stroke="#27DCEB" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
-  <path d="M36 24v19h10" stroke="#4F8DFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
-  <path d="M32 17v5m0 20v5" stroke="#67B9FF" stroke-linecap="round" stroke-width="2"/>
-  <circle cx="32" cy="14" r="2.5" fill="#27DCEB"/>
-  <circle cx="32" cy="50" r="2.5" fill="#4F8DFF"/>
+  <!-- Favicon: chip con las letras J y L como pistas. Cambia de colores según el tema del sistema. -->
+  <style>
+    .pins { stroke: #4facfe; opacity: .6; }
+    .body { fill: #0b1322; stroke: #00f2fe; }
+    .j { stroke: #00f2fe; }
+    .l { stroke: #4facfe; }
+    .pad { fill: #0b1322; stroke: #e0a84a; }
+    @media (prefers-color-scheme: light) {
+      .pins { stroke: #0f1b3d; opacity: 1; }
+      .body { fill: #ffffff; stroke: #0f1b3d; }
+      .j { stroke: #0e7490; }
+      .l { stroke: #1d4ed8; }
+      .pad { fill: #ffffff; stroke: #b45309; }
+    }
+  </style>
+  <path class="pins" d="M24 8v6M32 8v6M40 8v6M24 50v6M32 50v6M40 50v6" stroke-width="2.6" stroke-linecap="round"/>
+  <rect class="body" x="14" y="14" width="36" height="36" rx="5" stroke-width="2.4"/>
+  <path class="body" d="M28 14a4 4 0 0 0 8 0" stroke-width="2.4"/>
+  <path class="j" d="M5 44H22L26 40V25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="l" d="M59 44H42L38 40V25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="pad" cx="26" cy="22" r="2.6" stroke-width="2.2"/>
+  <circle class="pad" cx="38" cy="22" r="2.6" stroke-width="2.2"/>
+  <circle class="pad" cx="5" cy="44" r="3.2" stroke-width="2.2"/>
+  <circle class="pad" cx="59" cy="44" r="3.2" stroke-width="2.2"/>
 </svg>

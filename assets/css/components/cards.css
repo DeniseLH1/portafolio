@@ -1,14 +1,13 @@
 /* ---------- Sobre mí ---------- */
+/* Arriba: imagen grande + presentación. Abajo: tres bloques de lectura. */
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(34px, 5vw, 64px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
 }
 
 .about-visual {
-  position: sticky;
-  top: 120px;
   margin: 0;
   min-width: 0;
 }
@@ -21,7 +20,7 @@
   border: 1.5px solid var(--trace-strong);
   border-radius: var(--radius-lg);
   background: var(--bg-panel);
-  box-shadow: 0 0 40px rgba(0, 242, 254, 0.1);
+  box-shadow: 0 0 50px rgba(0, 242, 254, 0.12);
 }
 
 .about-photo {
@@ -44,7 +43,6 @@
   font-size: 0.92rem;
 }
 
-/* Pequeña pista con pad que "conecta" el pie de foto con la imagen. */
 .about-caption::before {
   flex: 0 0 32px;
   height: 2px;
@@ -72,37 +70,62 @@
 }
 
 .about-content {
-  max-width: 62ch;
   min-width: 0;
 }
 
-/* La primera frase funciona como entrada: más grande y con tipografía de títulos. */
+/* Presentación: texto regular, un poco más grande; sin negritas. */
 .about-intro {
-  margin: 0 0 24px;
+  margin: 0;
   color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.4rem);
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.8;
+  opacity: 0.92;
 }
 
-.about-text {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-left: 20px;
-  border-left: 2px solid var(--trace);
+/* Tres bloques; cada uno arranca con una pista y un pad como los títulos de sección. */
+.about-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: clamp(40px, 6vw, 64px);
 }
 
-.about-text p {
+.about-block {
+  position: relative;
+  padding-top: 20px;
+  border-top: 2px solid var(--trace);
+}
+
+.about-block::before {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pad);
+  content: "";
+}
+
+.about-block h4 {
+  margin: 0 0 10px;
+  color: var(--accent-cyan);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.about-block p {
   margin: 0;
   color: var(--text-secondary);
+  font-size: 0.96rem;
   line-height: 1.75;
 }
 
-.about-text strong {
-  color: var(--text-primary);
-  font-weight: 600;
+/* Sin resaltados dentro del texto: se lee parejo. */
+.about-block strong {
+  color: inherit;
+  font-weight: inherit;
 }
 
 /* ---------- Habilidades: una sola placa con filas ---------- */
@@ -207,15 +230,17 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .about-visual {
-    position: static;
-    max-width: 560px;
+  .about-columns {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@media (max-width: 800px) {
 
   .board-row {
     grid-template-columns: minmax(0, 1fr);

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jennifer López | Técnica en Desarrollo de Software</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/img/jl-mark.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/jl-mark.svg?v=chip">
 
   <!-- Fuentes: Chakra Petch (títulos técnicos), Inter (texto) y JetBrains Mono (referencias de circuito). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,14 +13,15 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
   <!-- Variables de tema primero; después, estilos globales y componentes. -->
-  <link rel="stylesheet" href="./assets/css/variables.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/variables.css?v=plano-1">
   <link rel="stylesheet" href="./assets/css/global.css?v=circuito-1">
-  <link rel="stylesheet" href="./assets/css/components/navbar.css?v=circuito-3">
+  <link rel="stylesheet" href="./assets/css/components/navbar.css?v=logo-2">
   <link rel="stylesheet" href="./assets/css/components/hero.css?v=circuito-1">
   <link rel="stylesheet" href="./assets/css/components/buttons.css?v=circuito-1">
-  <link rel="stylesheet" href="./assets/css/components/cards.css?v=circuito-1">
-  <link rel="stylesheet" href="./assets/css/components/projects.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/components/cards.css?v=sobre-mi-3">
+  <link rel="stylesheet" href="./assets/css/components/projects.css?v=flujo-2">
   <link rel="stylesheet" href="./assets/css/components/contact.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/light-theme.css?v=logo-1">
 </head>
 <body>
 
@@ -28,7 +29,20 @@
   <nav class="navbar">
     <div class="logo">
       <a href="#hero" aria-label="Jennifer López">
-        <img class="logo-mark" src="./assets/img/jl-mark.svg" alt="" width="36" height="36">
+        <!-- Logo: chip cuyas letras J y L son pistas a 45°; una señal lo recorre al cargar y al pasar el cursor. -->
+        <svg class="logo-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">
+          <path class="lm-pins" d="M24 8v6M32 8v6M40 8v6M24 50v6M32 50v6M40 50v6"></path>
+          <rect class="lm-body" x="14" y="14" width="36" height="36" rx="5"></rect>
+          <path class="lm-notch" d="M28 14a4 4 0 0 0 8 0"></path>
+          <path class="lm-trace lm-j" pathLength="1" d="M5 44H22L26 40V25"></path>
+          <path class="lm-trace lm-l" pathLength="1" d="M59 44H42L38 40V25"></path>
+          <path class="lm-pulse lm-pulse-j" pathLength="1" d="M5 44H22L26 40V25"></path>
+          <path class="lm-pulse lm-pulse-l" pathLength="1" d="M38 25V40L42 44H59"></path>
+          <circle class="lm-via" cx="26" cy="22" r="2.6"></circle>
+          <circle class="lm-via" cx="38" cy="22" r="2.6"></circle>
+          <circle class="lm-pad" cx="5" cy="44" r="3.2"></circle>
+          <circle class="lm-pad" cx="59" cy="44" r="3.2"></circle>
+        </svg>
         <span class="logo-text" data-typewriter aria-hidden="true">&lt;Jennifer López /&gt;</span>
       </a>
     </div>
@@ -152,12 +166,22 @@
         <p class="about-intro" data-i18n-html="about.description">
           ¡Hola! Soy Jennifer Denise, Técnica en Desarrollo de Software y apasionada de la tecnología. Mi gusto por construir cosas no empezó solo en la pantalla: proviene de mi interés por la robótica, electrónica y la curiosidad por entender cómo funcionan los sistemas desde la base.
         </p>
-        <div class="about-text">
-          <p data-i18n-html="about.description2"></p>
-          <p data-i18n-html="about.description3"></p>
-          <p data-i18n-html="about.description4"></p>
-        </div>
       </div>
+    </div>
+    <!-- El resto de la biografía, en tres bloques con título para leerla de un vistazo. -->
+    <div class="about-columns">
+      <article class="about-block">
+        <h4 data-i18n="about.nowTitle">Hoy</h4>
+        <p data-i18n-html="about.description2"></p>
+      </article>
+      <article class="about-block">
+        <h4 data-i18n="about.whoTitle">Cómo soy</h4>
+        <p data-i18n-html="about.description3"></p>
+      </article>
+      <article class="about-block">
+        <h4 data-i18n="about.goalTitle">Lo que busco</h4>
+        <p data-i18n-html="about.description4"></p>
+      </article>
     </div>
   </section>
 
@@ -199,7 +223,45 @@
           <div class="project-media">
             <p class="project-path">github.com/DeniseLH1/justificacion_inasistencia</p>
             <div class="project-img-placeholder">
-              <img src="./assets/img/projects/n8n.png" alt="Vista previa n8n" data-i18n-alt="projects.n8nAlt" onerror="this.style.display='none'">
+              <!-- El flujo se arma pieza por pieza, en el orden en que corre, hasta quedar como la captura. -->
+              <div class="flow-build">
+                <!-- Webhook -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:42.57%;--r:83.62%;--b:30.69%;--l:5.46%;--ox:10.92%;--oy:55.94%;--d:0.2s">
+                <!-- conexión Webhook → LLM -->
+                <img class="flow-piece flow-wipe" src="./assets/img/projects/n8n.png" alt="" style="--t:48.02%;--r:76.42%;--b:41.09%;--l:15.28%;--ox:19.43%;--oy:53.47%;--d:0.6s">
+                <!-- Basic LLM Chain -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:43.07%;--r:58.08%;--b:31.19%;--l:22.93%;--ox:32.42%;--oy:55.94%;--d:0.9s">
+                <!-- Google Gemini Chat Model -->
+                <img class="flow-piece flow-drop" src="./assets/img/projects/n8n.png" alt="" style="--t:61.39%;--r:70.31%;--b:0.00%;--l:15.28%;--ox:22.49%;--oy:80.69%;--d:1.3s">
+                <!-- conexión LLM → Switch -->
+                <img class="flow-piece flow-wipe" src="./assets/img/projects/n8n.png" alt="" style="--t:48.02%;--r:51.09%;--b:41.09%;--l:41.27%;--ox:45.09%;--oy:53.47%;--d:1.7s">
+                <!-- Switch -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:39.60%;--r:42.79%;--b:25.74%;--l:47.60%;--ox:52.40%;--oy:56.93%;--d:2.0s">
+                <!-- ramas Aprobada / Dudosa / Rechazada -->
+                <img class="flow-piece flow-wipe" src="./assets/img/projects/n8n.png" alt="" style="--t:12.87%;--r:33.19%;--b:15.84%;--l:55.90%;--ox:61.35%;--oy:48.51%;--d:2.4s">
+                <!-- Sheets: Aprobada -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:6.93%;--r:21.83%;--b:64.36%;--l:65.50%;--ox:71.83%;--oy:21.29%;--d:2.8s">
+                <!-- Sheets: Dudosa -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:40.59%;--r:21.83%;--b:29.70%;--l:65.50%;--ox:71.83%;--oy:55.45%;--d:2.95s">
+                <!-- Sheets: Rechazada -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:70.30%;--r:21.83%;--b:0.99%;--l:65.50%;--ox:71.83%;--oy:84.65%;--d:3.1s">
+                <!-- conexiones Sheets → Telegram -->
+                <img class="flow-piece flow-wipe" src="./assets/img/projects/n8n.png" alt="" style="--t:11.88%;--r:18.78%;--b:14.85%;--l:76.42%;--ox:78.82%;--oy:48.51%;--d:3.4s">
+                <!-- Telegram: Aprobada1 -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:6.93%;--r:7.42%;--b:64.36%;--l:79.48%;--ox:86.03%;--oy:21.29%;--d:3.65s">
+                <!-- Telegram: Dudoso -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:40.59%;--r:7.42%;--b:29.70%;--l:79.48%;--ox:86.03%;--oy:55.45%;--d:3.8s">
+                <!-- Telegram: Rechazada1 -->
+                <img class="flow-piece flow-pop" src="./assets/img/projects/n8n.png" alt="" style="--t:70.30%;--r:7.42%;--b:0.99%;--l:79.48%;--ox:86.03%;--oy:84.65%;--d:3.95s">
+                <!-- salidas finales -->
+                <img class="flow-piece flow-wipe" src="./assets/img/projects/n8n.png" alt="" style="--t:11.88%;--r:2.62%;--b:14.85%;--l:91.27%;--ox:94.32%;--oy:48.51%;--d:4.25s">
+                <img class="flow-final" src="./assets/img/projects/n8n.png" alt="Vista previa n8n" data-i18n-alt="projects.n8nAlt">
+              </div>
+              <p class="flow-status" aria-hidden="true">
+                <span class="flow-status-dot"></span>
+                <span class="flow-status-running" data-i18n="projects.n8nRunning">Armando el flujo…</span>
+                <span class="flow-status-done" data-i18n="projects.n8nDone">Flujo listo</span>
+              </p>
             </div>
           </div>
           <div class="project-info">
@@ -346,7 +408,7 @@
     </div>
   </footer>
 
-  <script src="./assets/js/translations.js?v=circuito-1"></script>
+  <script src="./assets/js/translations.js?v=sobre-mi-2"></script>
   <script src="./assets/js/main.js?v=circuito-1"></script>
 </body>
 </html>

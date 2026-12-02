@@ -265,3 +265,151 @@
     transition: none;
   }
 }
+
+/* ---------- Proyecto n8n: el flujo se arma pieza por pieza ---------- */
+.project-img-placeholder:has(.flow-build) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 18px 56px;
+  box-sizing: border-box;
+}
+
+/* Lienzo con la proporción exacta de la captura y la retícula de puntos de n8n. */
+.flow-build {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 458 / 202;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #f5f5f5;
+  background-image: radial-gradient(#d6d6d6 0.7px, transparent 1px);
+  background-size: 2.2% 5%;
+}
+
+/* Cada pieza es la misma captura recortada a un nodo o conexión. */
+.flow-build img {
+  object-fit: fill;
+}
+
+.flow-piece {
+  clip-path: inset(var(--t) var(--r) var(--b) var(--l));
+  opacity: 0;
+}
+
+.flow-final {
+  opacity: 0;
+}
+
+/* Solo se arma cuando el proyecto está al centro del carrusel. */
+.project-card.is-active .flow-pop {
+  transform-origin: var(--ox) var(--oy);
+  animation: flow-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both;
+}
+
+.project-card.is-active .flow-wipe {
+  animation: flow-wipe 0.4s ease-out var(--d) both;
+}
+
+.project-card.is-active .flow-drop {
+  animation: flow-drop 0.45s ease-out var(--d) both;
+}
+
+.project-card.is-active .flow-final {
+  animation: flow-settle 0.5s ease-out 4.6s both;
+}
+
+/* Los vecinos del carrusel muestran el flujo ya terminado. */
+.project-card:not(.is-active) .flow-final {
+  opacity: 1;
+}
+
+@keyframes flow-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes flow-wipe {
+  from { opacity: 1; clip-path: inset(var(--t) calc(100% - var(--l)) var(--b) var(--l)); }
+  to { opacity: 1; clip-path: inset(var(--t) var(--r) var(--b) var(--l)); }
+}
+
+@keyframes flow-drop {
+  from { opacity: 1; clip-path: inset(var(--t) var(--r) calc(100% - var(--t)) var(--l)); }
+  to { opacity: 1; clip-path: inset(var(--t) var(--r) var(--b) var(--l)); }
+}
+
+@keyframes flow-settle {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Indicador de estado, como el de n8n. */
+.flow-status {
+  position: absolute;
+  bottom: 14px;
+  left: 18px;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.flow-status-dot {
+  grid-area: 1 / 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.flow-status-running,
+.flow-status-done {
+  grid-area: 1 / 2;
+}
+
+.flow-status-running { opacity: 0; }
+
+.project-card.is-active .flow-status-dot { animation: flow-dot-state 4.8s step-end both; }
+.project-card.is-active .flow-status-running { animation: flow-text-running 4.8s step-end both; }
+.project-card.is-active .flow-status-done { animation: flow-text-done 4.8s step-end both; }
+
+@keyframes flow-dot-state {
+  0% { background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); }
+  100% { background: #34d399; box-shadow: 0 0 8px #34d399; }
+}
+
+@keyframes flow-text-running {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes flow-text-done {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .project-img-placeholder:has(.flow-build) {
+    padding: 14px 14px 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card.is-active .flow-piece,
+  .project-card.is-active .flow-final,
+  .project-card.is-active .flow-status * {
+    animation: none;
+  }
+
+  .flow-final { opacity: 1; }
+}

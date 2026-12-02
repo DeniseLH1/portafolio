@@ -42,33 +42,4 @@
   --radius-sm: 6px;
 }
 
-/* Reemplaza los valores anteriores cuando JavaScript activa el tema claro. */
-:root[data-theme="light"] {
-  --bg-dark: #f3f7f7;
-  --bg-panel: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.84);
-  --bg-card-hover: #ffffff;
-  --navbar-bg: rgba(243, 247, 247, 0.9);
-  --page-glow-cyan: rgba(8, 119, 131, 0.08);
-  --page-glow-purple: rgba(105, 65, 165, 0.05);
-  --page-glow-blue: rgba(36, 107, 176, 0.06);
-  --grid-dot: rgba(23, 37, 43, 0.12);
-
-  --accent-cyan: #087783;
-  --accent-blue: #246bb0;
-  --accent-purple: #6941a5;
-  --accent-violet: #6941a5;
-  --text-on-accent: #ffffff;
-
-  --pad: #a8701c;
-  --trace: rgba(36, 107, 176, 0.3);
-  --trace-strong: rgba(8, 119, 131, 0.6);
-
-  --border-color: rgba(23, 37, 43, 0.12);
-  --border-glow: rgba(8, 119, 131, 0.28);
-
-  --text-primary: #17252b;
-  --text-secondary: #586a72;
-
-  color-scheme: light;
-}
+/* Los valores del tema claro viven en light-theme.css. */
