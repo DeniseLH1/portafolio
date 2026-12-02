@@ -242,3 +242,25 @@
     animation: none;
   }
 }
+/* Evita que los enlaces se partan en dos líneas. */
+.nav-links a {
+  white-space: nowrap;
+}
+
+/* En anchos intermedios solo se muestra el icono del logo para dejar sitio al menú. */
+@media (min-width: 601px) and (max-width: 960px) {
+  .logo-text {
+    display: none;
+  }
+}
+
+/* Separación mínima entre el logo y el menú. */
+.navbar {
+  gap: 24px;
+}
+
+@media (min-width: 601px) and (max-width: 1080px) {
+  .logo-text {
+    display: none;
+  }
+}
