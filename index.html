@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./assets/css/variables.css?v=plano-1">
   <link rel="stylesheet" href="./assets/css/global.css?v=circuito-1">
   <link rel="stylesheet" href="./assets/css/components/navbar.css?v=logo-2">
-  <link rel="stylesheet" href="./assets/css/components/hero.css?v=circuito-1">
+  <link rel="stylesheet" href="./assets/css/components/hero.css?v=areas-1">
   <link rel="stylesheet" href="./assets/css/components/buttons.css?v=circuito-1">
   <link rel="stylesheet" href="./assets/css/components/cards.css?v=sobre-mi-3">
   <link rel="stylesheet" href="./assets/css/components/projects.css?v=flujo-2">
@@ -89,7 +89,7 @@
       </div>
     </div>
 
-    <!-- Esquema decorativo: las pistas salen del chip (foto) hacia cada tecnología. -->
+    <!-- Esquema decorativo: las pistas salen del chip (foto) hacia cada área; las tecnologías se ven en Habilidades. -->
     <div class="schematic">
       <svg class="schematic-svg" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
         <!-- Pines del chip -->
@@ -99,20 +99,20 @@
         </g>
         <!-- Pistas hacia cada componente -->
         <g class="traces">
-          <path class="trace" pathLength="1" d="M300 140H320V60H368"></path>
-          <path class="trace" pathLength="1" d="M300 180H340V150H368"></path>
-          <path class="trace" pathLength="1" d="M300 220H350V240H368"></path>
-          <path class="trace" pathLength="1" d="M300 260H340V330H368"></path>
-          <path class="trace" pathLength="1" d="M300 300H325V420H368"></path>
+          <path class="trace" pathLength="1" d="M300 140H320V60H358"></path>
+          <path class="trace" pathLength="1" d="M300 180H340V150H358"></path>
+          <path class="trace" pathLength="1" d="M300 220H350V240H358"></path>
+          <path class="trace" pathLength="1" d="M300 260H340V330H358"></path>
+          <path class="trace" pathLength="1" d="M300 300H325V420H358"></path>
           <path class="trace trace-ground" pathLength="1" d="M180 354V420H40"></path>
         </g>
         <!-- Pulsos de señal que recorren las pistas -->
         <g class="pulses">
-          <path class="pulse" pathLength="1" d="M300 140H320V60H368"></path>
-          <path class="pulse" pathLength="1" d="M300 180H340V150H368"></path>
-          <path class="pulse" pathLength="1" d="M300 220H350V240H368"></path>
-          <path class="pulse" pathLength="1" d="M300 260H340V330H368"></path>
-          <path class="pulse" pathLength="1" d="M300 300H325V420H368"></path>
+          <path class="pulse" pathLength="1" d="M300 140H320V60H358"></path>
+          <path class="pulse" pathLength="1" d="M300 180H340V150H358"></path>
+          <path class="pulse" pathLength="1" d="M300 220H350V240H358"></path>
+          <path class="pulse" pathLength="1" d="M300 260H340V330H358"></path>
+          <path class="pulse" pathLength="1" d="M300 300H325V420H358"></path>
         </g>
         <!-- Vías y pads -->
         <g class="vias">
@@ -125,18 +125,18 @@
         </g>
         <!-- Componentes conectados -->
         <g class="components">
-          <rect x="368" y="43" width="104" height="34" rx="6"></rect>
-          <rect x="368" y="133" width="104" height="34" rx="6"></rect>
-          <rect x="368" y="223" width="104" height="34" rx="6"></rect>
-          <rect x="368" y="313" width="104" height="34" rx="6"></rect>
-          <rect x="368" y="403" width="104" height="34" rx="6"></rect>
+          <rect x="358" y="43" width="118" height="34" rx="6"></rect>
+          <rect x="358" y="133" width="118" height="34" rx="6"></rect>
+          <rect x="358" y="223" width="118" height="34" rx="6"></rect>
+          <rect x="358" y="313" width="118" height="34" rx="6"></rect>
+          <rect x="358" y="403" width="118" height="34" rx="6"></rect>
         </g>
         <g class="component-labels">
-          <text x="420" y="65">JavaScript</text>
-          <text x="420" y="155">Node.js</text>
-          <text x="420" y="245">MongoDB</text>
-          <text x="420" y="335">n8n</text>
-          <text x="420" y="425">Arduino</text>
+          <text x="417" y="65" data-i18n="hero.areaFrontend">Frontend</text>
+          <text x="417" y="155" data-i18n="hero.areaBackend">Backend</text>
+          <text x="417" y="245" data-i18n="hero.areaData">Bases de datos</text>
+          <text x="417" y="335" data-i18n="hero.areaAutomation">Automatización</text>
+          <text x="417" y="425" data-i18n="hero.areaRobotics">Robótica</text>
         </g>
         <g class="refs">
           <text x="60" y="80">U1</text>
@@ -408,7 +408,7 @@
     </div>
   </footer>
 
-  <script src="./assets/js/translations.js?v=sobre-mi-3"></script>
+  <script src="./assets/js/translations.js?v=areas-1"></script>
   <script src="./assets/js/main.js?v=circuito-1"></script>
 </body>
 </html>

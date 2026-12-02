@@ -13,6 +13,11 @@ window.portfolioTranslations = {
     "hero.role": "Técnica en desarrollo de software",
     "hero.description": "Desarrolladora de software orientada a la creación de aplicaciones web escalables, integración de servicios backend, bases de datos y automatizaciones de flujos de trabajo. Apasionada por resolver problemas complejos mediante código limpio, arquitectura eficiente e interfaces intuitivas.",
     "hero.projectsButton": "Ver Proyectos",
+    "hero.areaFrontend": "Frontend",
+    "hero.areaBackend": "Backend",
+    "hero.areaData": "Bases de datos",
+    "hero.areaAutomation": "Automatización",
+    "hero.areaRobotics": "Robótica",
     // Encabezado y párrafos de la sección biográfica.
     "about.title": "Sobre Mí",
     "about.photoAlt": "Fotograma animado de Jennifer trabajando en un proyecto de robótica",
@@ -89,6 +94,11 @@ window.portfolioTranslations = {
     "hero.role": "Software Development Technician",
     "hero.description": "Software developer focused on creating scalable web applications, integrating backend services and databases, and automating workflows. Passionate about solving complex problems with clean code, efficient architecture, and intuitive interfaces.",
     "hero.projectsButton": "View Projects",
+    "hero.areaFrontend": "Frontend",
+    "hero.areaBackend": "Backend",
+    "hero.areaData": "Databases",
+    "hero.areaAutomation": "Automation",
+    "hero.areaRobotics": "Robotics",
     // Heading and paragraphs for the biography section.
     "about.title": "About Me",
     "about.photoAlt": "Animated frame of Jennifer working on a robotics project",
